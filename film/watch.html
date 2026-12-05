@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECODE film</title>
+<meta name="description" content="RECODE - Research Center for Overcoming Dementia (since 2003). 60-second film.">
+<style>
+  html, body { margin: 0; height: 100%; background: #0e1416; color: #dfe7e9; font: 14px/1.4 Roboto, -apple-system, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 16px; position: relative; }
+  .frame { position: relative; width: 100%; max-width: calc((100vh - 110px) * 16 / 9); }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; }
+  #snd { position: absolute; top: 14px; right: 14px; height: 32px; padding: 0 14px; border: 0; border-radius: 16px; background: #26343a; color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.25);
+         font: 600 12px/32px Roboto, -apple-system, sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  #snd[hidden] { display: none; }
+  footer { display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: center; padding: 0 16px 22px; font-size: 13px; color: #8fa1a6; }
+  footer a { color: #b9cdd2; text-decoration: none; border-bottom: 1px solid rgba(185,205,210,.35); }
+  footer a:hover { color: #fff; border-color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <div class="frame">
+    <video id="v" src="https://psykim.github.io/recode-media/film/recode-identity-2026-v6.mp4"
+           poster="https://psykim.github.io/recode-media/film/recode-identity-2026-v6-poster.jpg"
+           controls playsinline preload="auto" controlslist="nodownload"
+           aria-label="RECODE - Research Center for Overcoming Dementia (since 2003)"></video>
+    <button id="snd" type="button" hidden>Turn on sound</button>
+  </div>
+</main>
+<footer>
+  <span>RECODE &middot; Research Center for Overcoming Dementia</span>
+  <a href="https://recode.re.kr/">recode.re.kr</a>
+  <a href="https://youtu.be/b658AABfpdU" target="_blank" rel="noopener">Watch on YouTube</a>
+</footer>
+<script>
+(function () {
+  var v = document.getElementById('v'), snd = document.getElementById('snd');
+  var m = /[?&]t=([0-9]+(?:\.[0-9]+)?)/.exec(location.search), t = m ? parseFloat(m[1]) : 0;
+  function seek() { if (t > 0 && v.duration && t < v.duration - 1) v.currentTime = t; }
+  if (v.readyState >= 1) seek(); else v.addEventListener('loadedmetadata', seek, { once: true });
+  // Try with sound first; browsers that block it get a muted start plus a sound button.
+  v.muted = false;
+  var p = v.play();
+  if (p && p.catch) p.catch(function () { v.muted = true; v.play().catch(function () {}); snd.hidden = false; });
+  snd.addEventListener('click', function () { v.muted = false; v.play(); snd.hidden = true; });
+  v.addEventListener('volumechange', function () { if (!v.muted) snd.hidden = true; });
+})();
+</script>
+</body>
+</html>
